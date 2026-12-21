@@ -490,7 +490,6 @@ static int http_grep_compile(http_t *cfg)
 
 static void http_grep_free(http_t *cfg)
 {
-	printf("http grep free\n");
     if (cfg && cfg->grep_enabled) {
         regfree(&cfg->grep_re);
         cfg->grep_enabled = false;
