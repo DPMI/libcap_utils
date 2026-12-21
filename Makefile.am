@@ -79,9 +79,11 @@ COMPILED_TESTS += tests/filter tests/filter_argv tests/address tests/endian test
 endif
 
 check_PROGRAMS = ${COMPILED_TESTS}
-TESTS = ${COMPILED_TESTS} tests/regressions/issue007_tcp_options.sh
+TESTS = ${COMPILED_TESTS} tests/regressions/issue007_tcp_options.sh tests/regressions/capmerge_sort.sh
 
-EXTRA_DIST += tests/http.packet tests/single.cap tests/empty.cap tests/regressions/issue007_tcp_options.sh tests/traces/t2.cap
+EXTRA_DIST += tests/http.packet tests/single.cap tests/empty.cap tests/regressions/issue007_tcp_options.sh tests/traces/t2.cap \
+	tests/regressions/capmerge_sort.sh tests/gen_sort_traces.c \
+	tests/traces/sort_mp1.cap tests/traces/sort_mp2.cap tests/traces/sort_reverse.cap tests/traces/sort_ties.cap
 CLEANFILES += test-temp.cap
 
 nobase_include_HEADERS =    \
